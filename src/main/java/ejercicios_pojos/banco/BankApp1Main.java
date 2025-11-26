@@ -1,5 +1,6 @@
 package ejercicios_pojos.banco;
 
+import ejercicios_pojos.banco.apps.BankApp1;
 import ejercicios_pojos.banco.model.Bank;
 import ejercicios_pojos.banco.readers.AccountReader;
 import ejercicios_pojos.banco.readers.BankReader;
@@ -7,15 +8,14 @@ import ejercicios_pojos.banco.readers.CustomerReader;
 
 import java.util.Scanner;
 
-public class Main {
+public class BankApp1Main {
     public static void main(String[] args) {
         var sc = new Scanner(System.in);
-        var customerReaer = new CustomerReader(sc);
-        var accountReader = new AccountReader(sc, customerReaer);
+        var customerReader = new CustomerReader(sc);
+        var accountReader = new AccountReader(sc, customerReader);
         var bankReader = new BankReader(sc, accountReader);
+        var bankApp = new BankApp1(sc, bankReader);
 
-        Bank bank = bankReader.read();
-
-        System.out.println(bank);
+        bankApp.run();
     }
 }
